@@ -1,0 +1,25 @@
+name: sk_pqc_vectors_verify
+description: >-
+  Dart consumer of the frozen sk-pqc interop KAT vectors. Re-derives from the
+  sk_pqc Dart package and asserts every golden vector byte-for-byte, mirroring
+  the reference Python verify.py and the Rust verifier. Not published.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  # The Dart post-quantum core under test. Path dependency on the read-only lib
+  # repo — this verifier never modifies it. Its native ML-KEM-768 comes from
+  # liboqs via dart:ffi (a DIFFERENT implementation from the Rust verifier's
+  # pure-Rust ml-kem), so a shared pass is a genuine cross-implementation proof.
+  sk_pqc:
+    path: ../../skcapstone-repos/sk-pqc-dart
+  # Used only for the X25519 leg consistency check (pub == X25519(seed)); the
+  # core decap + dm-ratchet checks go through the sk_pqc package itself.
+  cryptography: ^2.7.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0

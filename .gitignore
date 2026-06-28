@@ -1,3 +1,13 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Rust verifier build artifacts
+rust/target/
+rust/Cargo.lock
+
+# Dart verifier build artifacts
+dart/.dart_tool/
+dart/.packages
+dart/pubspec.lock
+dart/build/

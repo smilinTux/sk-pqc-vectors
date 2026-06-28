@@ -1,0 +1,30 @@
+[package]
+name = "sk-pqc-vectors-verify"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+publish = false
+description = "Rust consumer of the frozen sk-pqc interop KAT vectors: re-derives from the sk-pqc Rust core and asserts every golden vector byte-for-byte."
+
+[lib]
+name = "sk_pqc_vectors_verify"
+path = "src/lib.rs"
+
+[[bin]]
+name = "verify"
+path = "src/main.rs"
+
+[dependencies]
+# The Rust post-quantum core under test. Path dependency on the read-only lib
+# repo — this verifier never modifies it. Its ML-KEM-768 comes from the pure
+# Rust `ml-kem` crate (RustCrypto), a DIFFERENT implementation from the Python
+# verifier's liboqs and the Dart verifier's liboqs-FFI — so a shared pass is a
+# genuine three-implementation interop proof, not one library agreeing with
+# itself.
+sk-pqc = { path = "../../skcapstone-repos/sk-pqc-rs" }
+serde_json = "1"
+hex = "0.4"
+# X25519 leg consistency check (pub == X25519(seed)). Same crate family the core
+# uses; only the verifier links it, never the frozen contract.
+x25519-dalek = { version = "2", features = ["static_secrets"] }
