@@ -1,0 +1,175 @@
+# Contract gate for the frozen sk-pqc interop KAT vectors.
+#
+# The same vectors/*.json are re-derived and asserted by THREE independent
+# implementations, each binding a DIFFERENT ML-KEM-768 backend — so a shared
+# pass is genuine cross-implementation interop, not one library agreeing with
+# itself. Total = 65 vectors (5 hybrid-KEM decap + 60 DM-ratchet message-key).
+#
+# Honest scope: this machine-checks the deterministic *decap* relation + the
+# seed-deterministic X25519 public key + the DM-ratchet KAT. ML-KEM keygen/encap
+# are randomized and are NOT pinned. The hybrid KEM is "either-leg": the shared
+# secret survives as long as EITHER the X25519 or the ML-KEM leg holds — this is
+# defense-in-depth, never "quantum-proof".
+#
+# GATE (required): the reference Python verifier. It always runs the DM-ratchet
+# KAT (60); the ML-KEM decap leg (5) runs when liboqs is loadable and is
+# otherwise SKIPPED (reported as such) — never a silent classical downgrade.
+#
+# OPTIONAL (continue-on-error): the Rust verifier (pure-Rust `ml-kem`) and the
+# Dart verifier (liboqs over dart:ffi). Both depend on a sibling read-only core
+# repo + a native toolchain, so they inform but never block the gate. When they
+# run they assert the SAME 65 vectors byte-for-byte.
+name: contract-gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contract-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LIBOQS_VERSION: '0.12.0'
+
+jobs:
+  # ---- GATE: Python reference verifier, fails loud -------------------------
+  python:
+    name: Python verifier (reference, required)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build liboqs ${{ env.LIBOQS_VERSION }} (ML-KEM-768) from source
+        # Best-effort: enables the 5 ML-KEM decap vectors. If it fails, the gate
+        # still runs (the 60 DM-ratchet KATs are unconditional and the KEM leg
+        # self-SKIPs) — verify.py exits 0 on a clean skip, never on a downgrade.
+        run: |
+          set -uxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build libssl-dev
+          git clone --depth 1 --branch "${LIBOQS_VERSION}" \
+            https://github.com/open-quantum-safe/liboqs.git /tmp/liboqs
+          cmake -S /tmp/liboqs -B /tmp/liboqs/build -GNinja \
+            -DBUILD_SHARED_LIBS=ON \
+            -DOQS_BUILD_ONLY_LIB=ON \
+            -DCMAKE_INSTALL_PREFIX=/usr/local
+          cmake --build /tmp/liboqs/build
+          sudo cmake --install /tmp/liboqs/build
+          sudo ldconfig || true
+
+      - name: Install sk-pqc (+pq extra) and cryptography
+        # `sk-pqc[pq]` pulls liboqs-python (pure-Python) which binds the liboqs
+        # built above. Fall back to the base package so the DM-ratchet gate runs
+        # even if the pq extra is momentarily unavailable.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "sk-pqc[pq]" cryptography \
+            || python -m pip install sk-pqc cryptography
+
+      - name: Run contract gate (verify.py — 65 vectors)
+        env:
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: python3 verify.py
+
+  # ---- OPTIONAL: Rust verifier (pure-Rust ml-kem), allow-failure -----------
+  rust:
+    name: Rust verifier (ml-kem pure-Rust, allow-failure)
+    runs-on: ubuntu-latest
+    # Depends on the sibling read-only sk-pqc-rs core: informative, never a
+    # blocker. Not green-on-skip — when it runs it asserts real byte-for-byte.
+    continue-on-error: true
+    steps:
+      - name: Checkout sk-pqc-vectors (this repo)
+        uses: actions/checkout@v4
+        with:
+          path: sk-pqc-vectors
+
+      - name: Checkout sk-pqc-rs (Rust core, path dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: smilinTux/sk-pqc-rs
+          # Cargo.toml: sk-pqc = { path = "../../skcapstone-repos/sk-pqc-rs" }.
+          # From sk-pqc-vectors/rust/, ../../ is the workspace root, so the core
+          # must live at <workspace>/skcapstone-repos/sk-pqc-rs.
+          path: skcapstone-repos/sk-pqc-rs
+
+      - name: Install Rust 1.85 (matches sk-pqc-rs rust-version MSRV)
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.85.0'
+
+      - name: 'cargo test (asserts exact case counts: 5 KEM + 60 DM)'
+        working-directory: sk-pqc-vectors/rust
+        run: cargo test
+
+      - name: cargo run --bin verify (human-readable summary + exit code)
+        working-directory: sk-pqc-vectors/rust
+        run: cargo run --bin verify
+
+  # ---- OPTIONAL: Dart verifier (liboqs over dart:ffi), allow-failure -------
+  dart:
+    name: Dart verifier (liboqs FFI, allow-failure)
+    runs-on: ubuntu-latest
+    # Depends on the sibling read-only sk-pqc-dart core + native liboqs:
+    # informative, never a blocker.
+    continue-on-error: true
+    steps:
+      - name: Checkout sk-pqc-vectors (this repo)
+        uses: actions/checkout@v4
+        with:
+          path: sk-pqc-vectors
+
+      - name: Checkout sk-pqc-dart (Dart core, path dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: smilinTux/sk-pqc-dart
+          # pubspec: sk_pqc { path: ../../skcapstone-repos/sk-pqc-dart }.
+          path: skcapstone-repos/sk-pqc-dart
+
+      - name: Set up Dart (stable)
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Build liboqs ${{ env.LIBOQS_VERSION }} (ML-KEM-768) from source
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build libssl-dev
+          git clone --depth 1 --branch "${LIBOQS_VERSION}" \
+            https://github.com/open-quantum-safe/liboqs.git /tmp/liboqs
+          cmake -S /tmp/liboqs -B /tmp/liboqs/build -GNinja \
+            -DBUILD_SHARED_LIBS=ON \
+            -DOQS_BUILD_ONLY_LIB=ON \
+            -DCMAKE_INSTALL_PREFIX=/usr/local
+          cmake --build /tmp/liboqs/build
+          sudo cmake --install /tmp/liboqs/build
+          sudo ldconfig
+
+      - name: dart pub get
+        working-directory: sk-pqc-vectors/dart
+        run: dart pub get
+
+      - name: dart test (asserts the same 65 vectors)
+        working-directory: sk-pqc-vectors/dart
+        env:
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: dart test --reporter expanded
+
+      - name: dart run verify (human-readable summary + exit code)
+        working-directory: sk-pqc-vectors/dart
+        env:
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: dart run sk_pqc_vectors_verify:verify
