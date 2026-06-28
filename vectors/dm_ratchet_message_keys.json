@@ -1,0 +1,435 @@
+{
+  "schema": "sk-pqc/dm-ratchet-message-key/v1",
+  "function": "derive_dm_message_key(epoch_secret, epoch, index) -> 32-byte AES-256 key",
+  "construction": "HKDF-SHA256, salt folds epoch, info folds index; fully deterministic",
+  "contract": [
+    "derive_dm_message_key(epoch_secret, epoch, index) == message_key"
+  ],
+  "lengths": {
+    "epoch_secret": 32,
+    "message_key": 32
+  },
+  "sk_pqc_version": "0.1.0",
+  "cases": [
+    {
+      "name": "s0-e0-i0",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 0,
+      "index": 0,
+      "message_key": "976feb338842bce61bde060cc8559d66472e1c1c9edcfba3ae70cabb39e3f39a"
+    },
+    {
+      "name": "s0-e0-i1",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 0,
+      "index": 1,
+      "message_key": "5d08a252de4c7f4f4459048bce56a9b8b8bc890652911d07bc0d9423fdb3bdd3"
+    },
+    {
+      "name": "s0-e0-i5",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 0,
+      "index": 5,
+      "message_key": "f2dd1025c09298fa77e7dc2a36008722c6ee3f27ab589e82e53ef3bd11c974cd"
+    },
+    {
+      "name": "s0-e0-i255",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 0,
+      "index": 255,
+      "message_key": "60efb60e0a6495b6d68de38705ce44f6da9629c37ce568a833fb979261633276"
+    },
+    {
+      "name": "s0-e0-i65536",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 0,
+      "index": 65536,
+      "message_key": "910cb1aa3d81c9737706e83d17ffa3d02dd30368c09050e6dcc10e4a5298415f"
+    },
+    {
+      "name": "s0-e1-i0",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1,
+      "index": 0,
+      "message_key": "5cf5ac603c0e9dd2165bf583930e5a2b5549e3b98fd1057de3fead1184610422"
+    },
+    {
+      "name": "s0-e1-i1",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1,
+      "index": 1,
+      "message_key": "000edb42a0f8a1f972b55824997505a29000c56d60172faaf24fc5af12f31c6a"
+    },
+    {
+      "name": "s0-e1-i5",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1,
+      "index": 5,
+      "message_key": "f371e3eef0bdde58ab94f4710fd7cc88cafd3cdcd2150e05fe7c15de45b94c06"
+    },
+    {
+      "name": "s0-e1-i255",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1,
+      "index": 255,
+      "message_key": "cbca48d038b4d816b9e9bf8c8e1c0d6afb4cccb3a780617cdda9c3936eb71eba"
+    },
+    {
+      "name": "s0-e1-i65536",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1,
+      "index": 65536,
+      "message_key": "40b073ef5a79b64b1566e10b54b2d7aee4f85079f3cabca54dd7b07f5781a0d8"
+    },
+    {
+      "name": "s0-e7-i0",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 7,
+      "index": 0,
+      "message_key": "02a3303adbae374c8d59e7b88c09791b2c4ce10e0741a5fe6de879aa18261818"
+    },
+    {
+      "name": "s0-e7-i1",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 7,
+      "index": 1,
+      "message_key": "6d64116f6fd9719dab550aed1bec12a8bb1326ac5df9f64a7441a2f81573262e"
+    },
+    {
+      "name": "s0-e7-i5",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 7,
+      "index": 5,
+      "message_key": "75eec67562fe3f0f026c0c2f35a324cb6adb775ae4930220fd6a1c83d447b3ff"
+    },
+    {
+      "name": "s0-e7-i255",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 7,
+      "index": 255,
+      "message_key": "2a904c3bf49fcd0d23df6848faf7082a6cd6489658f21048cb634c260a6fd289"
+    },
+    {
+      "name": "s0-e7-i65536",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 7,
+      "index": 65536,
+      "message_key": "cd586e23e51571b906cb0bac9032f569a9cf29d96669a765cbf6925c59444c61"
+    },
+    {
+      "name": "s0-e1000-i0",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1000,
+      "index": 0,
+      "message_key": "a677397a47523599c93cab8e73cf77dbf8a382c5752a9e827b91f113d5a89894"
+    },
+    {
+      "name": "s0-e1000-i1",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1000,
+      "index": 1,
+      "message_key": "aaed4ad5827741dddc9b6f70f471134611f074ef3110d88f7eed7b342be079c4"
+    },
+    {
+      "name": "s0-e1000-i5",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1000,
+      "index": 5,
+      "message_key": "7f351ed4d7e451a1d00e90da616bad9185d4ee0ae412955d211e01ef32ebf124"
+    },
+    {
+      "name": "s0-e1000-i255",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1000,
+      "index": 255,
+      "message_key": "6a838df5356459e9da1c2f46c5f52a664bf3c449dbc8e2e5ea0e0567e06284f1"
+    },
+    {
+      "name": "s0-e1000-i65536",
+      "epoch_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1000,
+      "index": 65536,
+      "message_key": "ad9c2d3f7062c113861fc47aee7fb1564c00daa5ef8ad129946c861eb2daed63"
+    },
+    {
+      "name": "s1-e0-i0",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 0,
+      "index": 0,
+      "message_key": "5dd073182c57ac7c0c611eff60b6eefb99d2e3c5713026f049c382d253842f87"
+    },
+    {
+      "name": "s1-e0-i1",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 0,
+      "index": 1,
+      "message_key": "0e0e5925b558099f7a52a2085dcf82980951d6fc416ce83a1242048c26de50dd"
+    },
+    {
+      "name": "s1-e0-i5",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 0,
+      "index": 5,
+      "message_key": "688761636ecc172b8b56082991b5c068427792196c90c8f691fa97d825b4489c"
+    },
+    {
+      "name": "s1-e0-i255",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 0,
+      "index": 255,
+      "message_key": "a879d8f9d8d1a278c7b392e22fef27311945843d9997464cc202dbc8210f218e"
+    },
+    {
+      "name": "s1-e0-i65536",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 0,
+      "index": 65536,
+      "message_key": "1a09cb525ab38608de42deaa7bd66cb772f4b00e2868ab6ddf32e52120ea9682"
+    },
+    {
+      "name": "s1-e1-i0",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1,
+      "index": 0,
+      "message_key": "e1b1c3f94d9fe1d472dcb13ec4d9ba67006d76281caa2969f1feb765bf0e1c00"
+    },
+    {
+      "name": "s1-e1-i1",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1,
+      "index": 1,
+      "message_key": "0bd66619ff49061dc57e2b97ddd04bf0954e19805a0f42fd7bab3a83577aa53f"
+    },
+    {
+      "name": "s1-e1-i5",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1,
+      "index": 5,
+      "message_key": "b9cba1a89415b194e5f5f1552803f8e26e1ca63482308797f1c5f1c573703120"
+    },
+    {
+      "name": "s1-e1-i255",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1,
+      "index": 255,
+      "message_key": "732d5f4e08235f656f04d13c6d332ea63bec70f674a5e6bbf2037c5ecd7b150a"
+    },
+    {
+      "name": "s1-e1-i65536",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1,
+      "index": 65536,
+      "message_key": "623e341b98b2823c105bf99eb382db0b44a7587ef4bae361cdbf3a35bd3d787a"
+    },
+    {
+      "name": "s1-e7-i0",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 7,
+      "index": 0,
+      "message_key": "864354d1859d6ffa21445d549c0375289c9424a8ddf68417bb6ef59dee7b572f"
+    },
+    {
+      "name": "s1-e7-i1",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 7,
+      "index": 1,
+      "message_key": "997c206a1e85ab07734b5c1b9369113cde80bc27d69e8b5d3677550e9bdbdb93"
+    },
+    {
+      "name": "s1-e7-i5",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 7,
+      "index": 5,
+      "message_key": "de8b431ea8b075033b3ef1a5d8a39e432ba59df92b6088de6f9aec05780c0f23"
+    },
+    {
+      "name": "s1-e7-i255",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 7,
+      "index": 255,
+      "message_key": "ff56b17764ba143995d9177ee31da6b24074c5b3e2560c14bc8de3225d22386f"
+    },
+    {
+      "name": "s1-e7-i65536",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 7,
+      "index": 65536,
+      "message_key": "9ac4fe52a9f6c9c7557acff7a0bf3d01313cc7eccc65d5a703d19b350566cec9"
+    },
+    {
+      "name": "s1-e1000-i0",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1000,
+      "index": 0,
+      "message_key": "605cd4f3a85d11b1576017380a46740a58692e57ffad3ced29d7b24e877cc7db"
+    },
+    {
+      "name": "s1-e1000-i1",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1000,
+      "index": 1,
+      "message_key": "30904d0dcb47991eb5deba0c69e8486218d2854498650ac0f19085e61313c65b"
+    },
+    {
+      "name": "s1-e1000-i5",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1000,
+      "index": 5,
+      "message_key": "95e1494df182784d86d2940d2cc991de97fb1e47efcf47c3efa5b361a0145f6c"
+    },
+    {
+      "name": "s1-e1000-i255",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1000,
+      "index": 255,
+      "message_key": "80278b162dece5ebe957171652ba03e98248ac623c70a834a7d31232f93d9602"
+    },
+    {
+      "name": "s1-e1000-i65536",
+      "epoch_secret": "abababababababababababababababababababababababababababababababab",
+      "epoch": 1000,
+      "index": 65536,
+      "message_key": "c874612d468251b58ae2c59e1a5939853f535cf9dd7b905e95059b5653610999"
+    },
+    {
+      "name": "s2-e0-i0",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 0,
+      "index": 0,
+      "message_key": "a3d10c94430133d49288a546e29ac4e55ade103583238fd80cea24b256ca2a16"
+    },
+    {
+      "name": "s2-e0-i1",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 0,
+      "index": 1,
+      "message_key": "1680d4b9f3511932a5784e78cb1290a144942576f9b891608ed7b02b6d14a2dc"
+    },
+    {
+      "name": "s2-e0-i5",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 0,
+      "index": 5,
+      "message_key": "f6f9393258ec68806f58b3bdee80a009921ea2b5c3796989fb0a534259a8cd7b"
+    },
+    {
+      "name": "s2-e0-i255",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 0,
+      "index": 255,
+      "message_key": "f613c45a0495e920e9f40d96ca060ec6f69c201a4171ec70212f570904c4e8e2"
+    },
+    {
+      "name": "s2-e0-i65536",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 0,
+      "index": 65536,
+      "message_key": "3e206e0ffc62b471ad95ce60370fb6abef626757500d5fe7baa58952233945b2"
+    },
+    {
+      "name": "s2-e1-i0",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1,
+      "index": 0,
+      "message_key": "bad3b08f7c5781c5b9f7eba2dd681d4c417d86e497eac98ac64916d92b698f1c"
+    },
+    {
+      "name": "s2-e1-i1",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1,
+      "index": 1,
+      "message_key": "c3e2349cea1ca244900e899a4480840e9556e1dff19513eb41ed62e20afd9eda"
+    },
+    {
+      "name": "s2-e1-i5",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1,
+      "index": 5,
+      "message_key": "d50ff0b4c6bab1daaf68c48b69460b64991edd2e2dee5bf8723366e4df383d89"
+    },
+    {
+      "name": "s2-e1-i255",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1,
+      "index": 255,
+      "message_key": "5ce59fe6f846a409ea4e81b69f40b275a3047c8f35c2b90ca347746cfe0fb16e"
+    },
+    {
+      "name": "s2-e1-i65536",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1,
+      "index": 65536,
+      "message_key": "789d4f1bb43bf5c2001477c87120c986fa017b1fc4540a595207ce12865e2171"
+    },
+    {
+      "name": "s2-e7-i0",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 7,
+      "index": 0,
+      "message_key": "54405c66d91f126cefd63e02d9d69a0e1f96e26a63c760ee7e7ebcf7aaaa9f48"
+    },
+    {
+      "name": "s2-e7-i1",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 7,
+      "index": 1,
+      "message_key": "77963e6c96e128ffa8989f8605a91a4302fe51c9e3a880ef9716766db12568fd"
+    },
+    {
+      "name": "s2-e7-i5",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 7,
+      "index": 5,
+      "message_key": "3e1674133d9c415186816cbd24504373b7101ed7cbe4a57b9e6f1703c5d01b3e"
+    },
+    {
+      "name": "s2-e7-i255",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 7,
+      "index": 255,
+      "message_key": "21d52e19593f32cedaf1d0314ae05d420361e24319552321d7b060cfdea21284"
+    },
+    {
+      "name": "s2-e7-i65536",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 7,
+      "index": 65536,
+      "message_key": "607e575f1f66fa9a45d63779a7697090507af8910696106dbc8257e15b672ebe"
+    },
+    {
+      "name": "s2-e1000-i0",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1000,
+      "index": 0,
+      "message_key": "5ca0ddb02b0be9ff96ed892edeb38290057f37626b3a7c22383a5bdb8dd4249d"
+    },
+    {
+      "name": "s2-e1000-i1",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1000,
+      "index": 1,
+      "message_key": "419975dbaa016dcb54e02c5a6a7ce41c8974e5ff433d4fc715c578b10728f108"
+    },
+    {
+      "name": "s2-e1000-i5",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1000,
+      "index": 5,
+      "message_key": "24ff27ef4af4cd1a9168e7f20400a297f399ec9b99fb8de63670f19db37a5258"
+    },
+    {
+      "name": "s2-e1000-i255",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1000,
+      "index": 255,
+      "message_key": "fd0acb2d53656ef668699dbfe5a886fbb06e2da486a1012cfa351f05b0a28dc3"
+    },
+    {
+      "name": "s2-e1000-i65536",
+      "epoch_secret": "00112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100",
+      "epoch": 1000,
+      "index": 65536,
+      "message_key": "6a0e367bf62057ee5ad3c341cffa4e51f44d1b1071ad2ab14793cf2ae26c5c0f"
+    }
+  ]
+}
